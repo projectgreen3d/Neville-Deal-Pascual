@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neville Dean Pascual | Virtual Assistant &amp; Property Manager</title>
+  <meta name="description" content="Executive portfolio of Neville Dean Pascual — Virtual Assistant & Property Manager with 18+ years of experience in residential remodeling, vendor invoicing, operational property permitting, and administrative operations." />
+
+  <!-- Google Fonts: Space Grotesk (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F6F1E9',
+            linen: '#EDE4D7',
+            ivory: '#FFFCF7',
+            espresso: '#23181A',
+            charcoal: '#4A3B3D',
+            taupe: '#7A686A',
+            maroon: {
+              DEFAULT: '#6B1D2B',
+              hover: '#521420',
+              wine: '#8A283A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #F6F1E9;
+      --bg-surface: #EDE4D7;
+      --bg-card: rgba(255, 252, 247, 0.88);
+      --border-subtle: rgba(107, 29, 43, 0.14);
+      --text-primary: #23181A;
+      --text-secondary: #4A3B3D;
+      --text-muted: #7A686A;
+      --accent-primary: #6B1D2B;
+      --accent-hover: #521420;
+      --accent-wine: #8A283A;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Hide native cursor only when custom cursor is active on fine pointer devices */
+    @media (pointer: fine) {
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active input,
+      body.custom-cursor-active select,
+      body.custom-cursor-active textarea {
+        cursor: none !important;
+      }
+    }
+
+    /* Subtle warm architectural dot grid */
+    .bg-grid-light {
+      background-image: radial-gradient(rgba(107, 29, 43, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Interactive Spotlight Card Effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 252, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(107, 29, 43, 0.14);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(107, 29, 43, 0.10),
+        rgba(138, 40, 58, 0.04) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(107, 29, 43, 0.38);
+      box-shadow: 0 12px 32px -12px rgba(35, 24, 26, 0.14);
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Custom Cursor Elements */
+    #cursor-dot,
+    #cursor-ring,
+    #ambient-spotlight {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #cursor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #6B1D2B;
+      box-shadow: 0 0 10px rgba(107, 29, 43, 0.45);
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+
+    #cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(107, 29, 43, 0.55);
+      background: rgba(107, 29, 43, 0.04);
+      transform: translate(-50%, -50%);
+      transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  opacity 0.25s ease;
+      will-change: transform, width, height;
+    }
+
+    #cursor-ring.is-hovering {
+      width: 52px;
+      height: 52px;
+      border-color: #8A283A;
+      background: rgba(107, 29, 43, 0.09);
+    }
+
+    #cursor-ring.is-pressed {
+      width: 26px;
+      height: 26px;
+      border-color: #521420;
+      background: rgba(107, 29, 43, 0.18);
+    }
+
+    /* Ambient Background Spotlight */
+    #ambient-spotlight {
+      z-index: 1;
+      width: 680px;
+      height: 680px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(107, 29, 43, 0.075) 0%, rgba(138, 40, 58, 0.03) 38%, transparent 70%);
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+
+    /* Click Ripple Effect */
+    .click-ripple {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(107, 29, 43, 0.65);
+      transform: translate(-50%, -50%) scale(1);
+      animation: rippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(4.5);
+        opacity: 0;
+      }
+    }
+
+    /* Portrait Tilt & Subtle Warm Vignette Blend */
+    .portrait-frame {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .portrait-vignette {
+      background: radial-gradient(circle at 50% 42%, transparent 52%, rgba(35, 24, 26, 0.22) 98%);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Navigation Link */
+    .nav-link.active {
+      color: #6B1D2B;
+      background: rgba(107, 29, 43, 0.08);
+    }
+
+    /* Timeline Bullet List (normal inline flow for bold text) */
+    .timeline-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      display: block;
+      line-height: 1.6;
+    }
+    .timeline-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background-color: #6B1D2B;
+    }
+    .timeline-list.wine-bullets li::before {
+      background-color: #8A283A;
+    }
+
+    /* Tool Pill Fade-In Animation */
+    @keyframes pillFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .tool-pill {
+      animation: pillFadeIn 0.25s ease forwards;
+    }
+
+    /* Light Beige Browser Autofill Fix */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus,
+    select:-webkit-autofill,
+    select:-webkit-autofill:hover,
+    select:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #FAF7F2 inset !important;
+      -webkit-text-fill-color: #23181A !important;
+      caret-color: #23181A;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
+</head>
+<body id="top" class="bg-[#F6F1E9] text-[#23181A] font-sans antialiased selection:bg-[#6B1D2B]/20 selection:text-[#23181A]">
+
+  <!-- Custom Cursor & Ambient Spotlight Elements (Desktop Fine Pointer Only) -->
+  <div id="ambient-spotlight" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#F6F1E9]/88 border-b border-[#6B1D2B]/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6B1D2B] to-[#8A283A] flex items-center justify-center text-[#FFFCF7] font-display font-bold text-sm shadow-md shadow-[#6B1D2B]/20 group-hover:scale-105 transition-transform">
+            NDP
+          </div>
+          <div class="hidden sm:block">
+            <span class="font-display font-bold text-[#23181A] tracking-tight block leading-none">Neville Dean Pascual</span>
+            <span class="text-[11px] font-medium text-[#6B1D2B]">VA &amp; Property Manager</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#top" data-section="top" class="nav-link active px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">Home</a>
+          <a href="#about" data-section="about" class="nav-link px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">About</a>
+          <a href="#services" data-section="services" class="nav-link px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">Services</a>
+          <a href="#experience" data-section="experience" class="nav-link px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">Experience</a>
+          <a href="#tools" data-section="tools" class="nav-link px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">Tools</a>
+          <a href="#contact" data-section="contact" class="nav-link px-3.5 py-2 text-sm font-medium text-[#4A3B3D] hover:text-[#6B1D2B] rounded-xl transition-all">Contact</a>
+        </nav>
+
+        <!-- Right Controls: FX Toggle, Hire Me & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="cursorToggleBtn" type="button" title="Toggle Custom Cursor Effects" aria-label="Toggle Custom Cursor Effects" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#6B1D2B]/20 bg-[#FFFCF7] text-xs font-medium text-[#4A3B3D] hover:text-[#6B1D2B] hover:border-[#6B1D2B]/50 transition-all">
+            <span id="cursorStatusDot" class="w-2 h-2 rounded-full bg-[#6B1D2B] shadow-[0_0_8px_rgba(107,29,43,0.55)]"></span>
+            <span>FX</span>
+          </button>
+
+          <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-xl bg-[#6B1D2B] hover:bg-[#521420] text-[#FFFCF7] shadow-md shadow-[#6B1D2B]/20 transition-all">
+            Hire Me
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-[#6B1D2B]/20 bg-[#FFFCF7] text-[#23181A]">
+            <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#6B1D2B]/15 bg-[#EDE4D7]/95 backdrop-blur-xl px-4 pt-2 pb-4 space-y-1">
+      <a href="#top" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-[#23181A] hover:bg-[#6B1D2B]/10">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-[#23181A] hover:bg-[#6B1D2B]/10">About &amp; Expertise</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-[#23181A] hover:bg-[#6B1D2B]/10">Services</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-[#23181A] hover:bg-[#6B1D2B]/10">Experience</a>
+      <a href="#tools" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-[#23181A] hover:bg-[#6B1D2B]/10">Tools &amp; Software</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#6B1D2B] hover:bg-[#6B1D2B]/10">Contact Me</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- =========================================================
+         2. HERO SECTION & PORTRAIT (#top)
+    ========================================================== -->
+    <section class="relative overflow-hidden bg-grid-light pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-[#6B1D2B]/15">
+      <!-- Ambient Corner Glows -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#6B1D2B]/[0.09] blur-[110px]"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-24 w-[380px] h-[380px] rounded-full bg-[#C7B299]/[0.24] blur-[110px]"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Hero Copy -->
+          <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/25 text-[#6B1D2B] text-xs sm:text-sm font-medium">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8A283A] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#6B1D2B]"></span>
+              </span>
+              Available for Remote Roles
+            </div>
+
+            <!-- Name & Title -->
+            <div class="space-y-3">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#23181A] leading-[1.08]">
+                NEVILLE DEAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#521420] via-[#6B1D2B] to-[#8A283A]">PASCUAL</span>
+              </h1>
+              <p class="font-display text-base sm:text-xl font-semibold tracking-widest text-[#4A3B3D] uppercase">
+                Virtual Assistant <span class="text-[#6B1D2B] mx-1.5">|</span> Property Manager
+              </p>
+            </div>
+
+            <!-- Intro Paragraph -->
+            <p class="text-base sm:text-lg text-[#4A3B3D] leading-relaxed max-w-2xl">
+              18+ years of experience supporting residential remodeling operations, vendor invoicing &amp; payment processing, operational property permitting across 300+ properties, and administrative workflows—delivering precision, accountability, and dependable execution.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#6B1D2B] to-[#8A283A] hover:from-[#521420] hover:to-[#6B1D2B] text-[#FFFCF7] font-bold text-sm sm:text-base shadow-lg shadow-[#6B1D2B]/20 transition-all">
+                Get in Touch
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 hover:border-[#6B1D2B] text-[#23181A] hover:text-[#6B1D2B] font-semibold text-sm sm:text-base transition-all">
+                Explore Services
+              </a>
+              <a href="https://www.linkedin.com/in/dean-pascual-47628b1a2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="Connect on LinkedIn" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 hover:border-[#6B1D2B] text-[#4A3B3D] hover:text-[#6B1D2B] font-semibold text-sm transition-all">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span class="hidden sm:inline">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Portrait Card (ID 7.jpg) -->
+          <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+            <div id="portraitTilt" class="portrait-frame relative w-full max-w-[340px] sm:max-w-[380px]">
+              <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#6B1D2B]/18 via-[#8A283A]/10 to-transparent blur-2xl opacity-80 pointer-events-none"></div>
+
+              <div class="relative rounded-[1.75rem] overflow-hidden bg-[#EDE4D7] border border-[#6B1D2B]/20 shadow-2xl shadow-[#23181A]/15 aspect-[4/5]">
+                <img
+                  id="heroPortrait"
+                  src="ID 7.jpg"
+                  alt="Neville Dean Pascual"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+                />
+
+                <!-- Graceful Fallback -->
+                <div id="portraitFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#EDE4D7] to-[#E2D6C5] p-6 text-center">
+                  <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#6B1D2B] to-[#8A283A] flex items-center justify-center text-[#FFFCF7] font-display font-bold text-4xl shadow-lg mb-4">
+                    NDP
+                  </div>
+                  <p class="font-display font-bold text-[#23181A] text-lg">Neville Dean Pascual</p>
+                  <p class="text-xs text-[#4A3B3D] mt-1">Place <code class="text-[#6B1D2B] font-semibold">ID 7.jpg</code> in the same folder as <code class="text-[#6B1D2B] font-semibold">index.html</code></p>
+                </div>
+
+                <!-- Subtle Warm Vignette Blend -->
+                <div class="portrait-vignette pointer-events-none absolute inset-0"></div>
+
+                <!-- Bottom Floating Glass Caption (High-Contrast Dark Glassmorphic Bar) -->
+                <div class="absolute bottom-3 left-3 right-3 z-20 p-3.5 rounded-2xl bg-[#161012]/85 backdrop-blur-md border border-white/15 shadow-lg flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[#FAF6F0] font-display font-semibold text-sm leading-tight truncate">Neville Dean Pascual</div>
+                    <div class="text-[#E8D8CC] text-[11px] font-medium mt-0.5 truncate">Virtual Assistant &amp; Property Manager</div>
+                    <div class="text-[#C9B3A3] text-[10px] mt-0.5 truncate">Buildium · AppFolio · DoorLoop · Hospitable</div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold tracking-wide text-emerald-300 uppercase shrink-0" title="Available for Remote Roles">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                    Available
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4-Column Hero Stat Cards -->
+        <div class="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+          <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-center">
+            <div class="font-display text-2xl font-bold text-[#23181A]">18+ Years</div>
+            <div class="text-xs text-[#7A686A] mt-1">Operational &amp; Admin Experience</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-center">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#23181A] leading-tight">Residential Remodeling</div>
+            <div class="text-xs text-[#7A686A] mt-1">Project Coordination, Permits &amp; Vendor Ops</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-center">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#6B1D2B] leading-tight">Vendor Invoicing</div>
+            <div class="text-xs text-[#7A686A] mt-1">Invoice Review &amp; Payment Processing Across 300+ Properties</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-center">
+            <div class="font-display text-lg sm:text-xl font-bold text-[#8A283A] leading-tight">Property Permitting</div>
+            <div class="text-xs text-[#7A686A] mt-1">Operational Permit Applications Across 300+ Properties</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT & CORE EXPERTISE (#about)
+    ========================================================== -->
+    <section id="about" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6B1D2B]">About &amp; Core Expertise</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#23181A] mt-2">
+            Precision Operations &amp; Seamless Coordination
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-[#4A3B3D] leading-relaxed">
+            Virtual Assistant with 18 years of experience supporting administrative, property management, financial, and business operations. Skilled in administrative support, scheduling, email management, data entry, record keeping, vendor invoicing and payment processing, operational property permitting, maintenance coordination, work orders, inspections, and vendor management. Experienced in property management and construction operations, coordinating vendors and cleaning teams, and ensuring tasks are completed accurately and on time. Proficient in Buildium, AppFolio, DoorLoop, Yardi, Hospitable, and Breezeway.
+          </p>
+        </div>
+
+        <!-- 8 Core Expertise Cards (4x2 Grid) -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#6B1D2B] font-display font-bold text-sm mb-1.5">Property &amp; Operations Coordination</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Daily property and project operations, vendor and cleaner coordination, and work-order tracking through completion.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#6B1D2B] font-display font-bold text-sm mb-1.5">Scheduling &amp; Coordination</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Inspections, repairs, site visits, contractor appointments, meetings, and operational timelines kept on track.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#6B1D2B] font-display font-bold text-sm mb-1.5">Administrative &amp; Records Management</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Organized digital records for property documents, permits, contracts, invoices, inspections, and project files.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#6B1D2B] font-display font-bold text-sm mb-1.5">Vendor &amp; Contractor Management</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Requesting updates, coordinating contractors and maintenance teams, resolving discrepancies, and following up on pending tasks.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#8A283A] font-display font-bold text-sm mb-1.5">Property Permitting &amp; Licensing</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Processing operational permit applications, renewals, and municipal follow-ups across 300+ properties so they operate legally.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#8A283A] font-display font-bold text-sm mb-1.5">Vendor Invoicing &amp; Payment Processing</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Reviewing vendor invoices, verifying work documentation, resolving discrepancies, and processing payments across 300+ properties.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#8A283A] font-display font-bold text-sm mb-1.5">Project &amp; Task Management</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Updating databases, calendars, and spreadsheets; monitoring deadlines to prevent operational delays.</p>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl">
+            <div class="text-[#8A283A] font-display font-bold text-sm mb-1.5">Process &amp; Compliance</div>
+            <p class="text-xs text-[#4A3B3D] leading-relaxed">Maintaining SOPs, supporting audits and quality checks, and keeping property and regulatory standards up to date.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SERVICES OFFERED (6 SPOTLIGHT CARDS) (#services)
+    ========================================================== -->
+    <section id="services" class="py-16 sm:py-24 bg-[#EDE4D7] border-y border-[#6B1D2B]/15 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6B1D2B]">Services Offered</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#23181A] mt-2">
+            Dedicated Remote Support
+          </h2>
+          <p class="mt-3 text-[#4A3B3D]">
+            Specialized support as a Construction Virtual Assistant, Invoicing Specialist, and Permitting Specialist for property managers and remodeling teams.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Construction Virtual Assistance</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Document &amp; project file management</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Permit tracking &amp; documentation updates</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Contractor &amp; subcontractor coordination</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Client &amp; vendor communications</li>
+            </ul>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Project &amp; Remodeling Coordination</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Scheduling appointments, site visits &amp; inspections</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Tracking active remodel timelines &amp; milestones</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Proactive follow-ups to prevent delays &amp; rework</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Keeping project records accurate &amp; team-accessible</li>
+            </ul>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Vendor Invoicing &amp; Verification</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Reviewing vendor &amp; contractor invoices for accuracy</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Verifying work documentation &amp; completion photos</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Catching and resolving billing discrepancies</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Managing invoice approvals across 300+ properties</li>
+            </ul>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Payment Processing &amp; AP Support</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Processing timely vendor &amp; contractor payments</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Maintaining audit-ready invoice &amp; receipt logs</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Resolving vendor billing inquiries &amp; adjustments</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Accounting support in QuickBooks &amp; FreshBooks</li>
+            </ul>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Property &amp; Operational Permitting</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Preparing &amp; submitting operational permit applications</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Ensuring properties meet legal operating requirements</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Managing applications across multiple jurisdictions</li>
+              <li class="flex items-start gap-2"><span class="text-[#6B1D2B]">•</span>Organizing permit packets across 300+ properties</li>
+            </ul>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="spotlight-card reveal p-6 rounded-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#23181A] mb-3">Permit Compliance &amp; Municipal Follow-Up</h3>
+            <ul class="space-y-2 text-sm text-[#4A3B3D]">
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Tracking permit status &amp; approval timelines</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Coordinating with local offices &amp; inspectors</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Managing renewals &amp; compliance records</li>
+              <li class="flex items-start gap-2"><span class="text-[#8A283A]">•</span>Preventing operational delays through proactive tracking</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CAREER TIMELINE (#experience)
+    ========================================================== -->
+    <section id="experience" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6B1D2B]">Career Timeline</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#23181A] mt-2">
+            Professional Experience
+          </h2>
+          <p class="mt-3 text-[#4A3B3D]">
+            18 years of consistent performance across residential remodeling, 300+ unit property portfolios, and global financial institutions.
+          </p>
+        </div>
+
+        <div class="mt-12 relative border-l-2 border-[#6B1D2B]/25 ml-3 space-y-8">
+          <!-- Role 1 -->
+          <div class="reveal relative pl-8">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#6B1D2B] shadow-[0_0_12px_rgba(107,29,43,0.45)] ring-4 ring-[#F6F1E9]"></span>
+            <div class="spotlight-card p-6 rounded-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B]">Sep 2024 – Jan 2027</span>
+                <span class="text-sm font-semibold text-[#7A686A]">Space Construction</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#23181A]">Virtual Assistant | Project Coordinator – Residential Remodeling</h3>
+              <ul class="timeline-list mt-3 space-y-2 text-sm text-[#4A3B3D]">
+                <li>Main point of contact for clients and vendors on residential remodel projects.</li>
+                <li>Scheduled and coordinated appointments, site visits, and inspections for remodel jobs.</li>
+                <li>Maintained organized digital records for permits, contracts, invoices, and project files.</li>
+                <li>Tracked active project progress, follow-ups, and published social media project updates.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="reveal relative pl-8">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#6B1D2B] shadow-[0_0_12px_rgba(107,29,43,0.45)] ring-4 ring-[#F6F1E9]"></span>
+            <div class="spotlight-card p-6 rounded-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B]">Jul 2023 – Sep 2024</span>
+                <span class="text-sm font-semibold text-[#7A686A]">Techvestor</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#23181A]">Invoicing Specialist | Permitting Specialist</h3>
+              <ul class="timeline-list mt-3 space-y-2 text-sm text-[#4A3B3D]">
+                <li>Reviewed vendor invoices, verified work documentation, resolved billing discrepancies, and processed vendor payments across a <strong class="text-[#23181A]">300+ property portfolio</strong>.</li>
+                <li>Processed operational permit applications, renewals, and compliance documentation for properties to operate legally.</li>
+                <li>Coordinated with property managers, maintenance teams, cleaners, and vendors for inspections and repairs.</li>
+                <li>Helped maintain a <strong class="text-[#23181A]">4.75-star average portfolio rating</strong> through accurate operations and timely issue resolution.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="reveal relative pl-8">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#8A283A] shadow-[0_0_12px_rgba(138,40,58,0.45)] ring-4 ring-[#F6F1E9]"></span>
+            <div class="spotlight-card p-6 rounded-2xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A]">Mar 2021 – Jul 2023</span>
+                <span class="text-sm font-semibold text-[#7A686A]">Wells Fargo International Solutions, LLC.</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#23181A]">Senior Account Resolution Specialist</h3>
+              <ul class="timeline-list wine-bullets mt-3 space-y-2 text-sm text-[#4A3B3D]">
+                <li>Handled collections and negotiations on accounts 180+ days past due, collecting over <strong class="text-[#23181A]">$100,000/month</strong>.</li>
+                <li>Maintained a <strong class="text-[#23181A]">60%+ conversion rate</strong> handling 350–400 accounts daily via automatic dialer.</li>
+                <li>Recognized as a top performer for sustained quality and compliance results.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Expandable Earlier Experience (4 Roles) -->
+          <div id="earlierCareer" class="hidden space-y-8">
+            <!-- Role 4 -->
+            <div class="relative pl-8">
+              <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#7A686A] ring-4 ring-[#F6F1E9]"></span>
+              <div class="spotlight-card p-5 rounded-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#EDE4D7] text-[#4A3B3D]">Sep 2020 – Mar 2021</span>
+                  <span class="text-sm font-semibold text-[#7A686A]">PayPal</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-[#23181A]">Venmo Digital Support</h3>
+                <p class="mt-2 text-sm text-[#4A3B3D]">Helped Venmo users directly with account issues and troubleshooting over chat and email.</p>
+              </div>
+            </div>
+
+            <!-- Role 5 -->
+            <div class="relative pl-8">
+              <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#7A686A] ring-4 ring-[#F6F1E9]"></span>
+              <div class="spotlight-card p-5 rounded-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#EDE4D7] text-[#4A3B3D]">Oct 2013 – Mar 2020</span>
+                  <span class="text-sm font-semibold text-[#7A686A]">Capital One Philippines</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-[#23181A]">Workforce Data and Scheduling</h3>
+                <p class="mt-2 text-sm text-[#4A3B3D]">Managed employee schedules in real time across communication channels; balanced meetings and off-periods against projected labor demand.</p>
+              </div>
+            </div>
+
+            <!-- Role 6 -->
+            <div class="relative pl-8">
+              <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#7A686A] ring-4 ring-[#F6F1E9]"></span>
+              <div class="spotlight-card p-5 rounded-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#EDE4D7] text-[#4A3B3D]">Oct 2009 – Oct 2013</span>
+                  <span class="text-sm font-semibold text-[#7A686A]">HSBC</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-[#23181A]">Collections Associate</h3>
+                <p class="mt-2 text-sm text-[#4A3B3D]">Managed delinquent/past due accounts over phone and VOIP; created payment plans and programs.</p>
+              </div>
+            </div>
+
+            <!-- Role 7 -->
+            <div class="relative pl-8">
+              <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-[#7A686A] ring-4 ring-[#F6F1E9]"></span>
+              <div class="spotlight-card p-5 rounded-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#EDE4D7] text-[#4A3B3D]">Sep 2008 – Oct 2009</span>
+                  <span class="text-sm font-semibold text-[#7A686A]">Citibank</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-[#23181A]">Card Specialist</h3>
+                <p class="mt-2 text-sm text-[#4A3B3D]">Handled sales and customer service for credit card customers; recognized as top seller multiple times.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expand Button -->
+        <div class="mt-8 pl-11 reveal">
+          <button id="toggleCareerBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 hover:border-[#6B1D2B] text-sm font-semibold text-[#23181A] hover:text-[#6B1D2B] transition-all">
+            <span id="toggleCareerText">Show Earlier Experience (4 Roles)</span>
+            <svg id="toggleCareerIcon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Education & Languages Strip -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
+          <div class="md:col-span-2 spotlight-card p-5 rounded-2xl flex items-center gap-4">
+            <div class="p-3 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#6B1D2B]">Education</div>
+              <div class="font-display font-bold text-[#23181A] text-base sm:text-lg">Bachelor's Degree, Business Administration</div>
+              <div class="text-xs sm:text-sm text-[#7A686A]">Informatics Institute &middot; Aug 2011 – Jun 2016</div>
+            </div>
+          </div>
+          <div class="spotlight-card p-5 rounded-2xl flex items-center gap-4">
+            <div class="p-3 rounded-xl bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A] shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#8A283A]">Languages</div>
+              <div class="font-display font-bold text-[#23181A] text-base sm:text-lg">English &amp; Tagalog</div>
+              <div class="text-xs sm:text-sm text-[#7A686A]">Fluent Written &amp; Spoken</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. TOOLS & SOFTWARE SECTION (#tools)
+    ========================================================== -->
+    <section id="tools" class="py-16 sm:py-24 bg-[#EDE4D7] border-y border-[#6B1D2B]/15 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6B1D2B]">Technical Proficiencies</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#23181A] mt-2">
+            Tools &amp; Software Ecosystem
+          </h2>
+          <p class="mt-3 text-[#4A3B3D]">
+            Filter by category to explore the platforms I use daily across property management, CRM, cloud productivity, and AI workflows.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div id="toolTabs" class="mt-8 flex flex-wrap justify-center gap-2 reveal" role="tablist" aria-label="Filter tools by category"></div>
+
+        <!-- Dynamic Tool Pills Grid with Official Brand Logos -->
+        <div id="toolGrid" class="mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto reveal"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT SECTION (#contact) — DIRECT-TO-GMAIL
+    ========================================================== -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+          <!-- Left Column: Direct Copy-to-Clipboard Contact Cards -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6B1D2B]">Contact</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#23181A] mt-2">
+                Let's Work Together
+              </h2>
+              <p class="mt-3 text-[#4A3B3D]">
+                Ready to bring organized, dependable operations to your property portfolio or construction team? Reach out directly or send a quick message straight to my inbox.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Email Card -->
+              <div class="spotlight-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                <a href="mailto:projectgreen3d@gmail.com" class="flex items-center gap-3.5 min-w-0 group">
+                  <div class="p-3 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div class="truncate">
+                    <div class="text-xs font-semibold text-[#7A686A]">Email</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#23181A] group-hover:text-[#6B1D2B] truncate">projectgreen3d@gmail.com</div>
+                  </div>
+                </a>
+                <button type="button" data-copy="projectgreen3d@gmail.com" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EDE4D7] hover:bg-[#6B1D2B] hover:text-[#FFFCF7] text-[#23181A] border border-[#6B1D2B]/15 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone / WhatsApp Card -->
+              <div class="spotlight-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                <a href="tel:+639178453326" class="flex items-center gap-3.5 min-w-0 group">
+                  <div class="p-3 rounded-xl bg-[#8A283A]/[0.09] border border-[#8A283A]/20 text-[#8A283A] shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  </div>
+                  <div class="truncate">
+                    <div class="text-xs font-semibold text-[#7A686A]">Phone / WhatsApp</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#23181A] group-hover:text-[#6B1D2B]">+63 917 845 3326</div>
+                  </div>
+                </a>
+                <button type="button" data-copy="+639178453326" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EDE4D7] hover:bg-[#6B1D2B] hover:text-[#FFFCF7] text-[#23181A] border border-[#6B1D2B]/15 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <div class="spotlight-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                <a href="https://www.linkedin.com/in/dean-pascual-47628b1a2/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 group">
+                  <div class="p-3 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 text-[#6B1D2B] shrink-0">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  </div>
+                  <div class="truncate">
+                    <div class="text-xs font-semibold text-[#7A686A]">LinkedIn</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#23181A] group-hover:text-[#6B1D2B] truncate">in/dean-pascual-47628b1a2</div>
+                  </div>
+                </a>
+                <button type="button" data-copy="https://www.linkedin.com/in/dean-pascual-47628b1a2/" class="copy-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EDE4D7] hover:bg-[#6B1D2B] hover:text-[#FFFCF7] text-[#23181A] border border-[#6B1D2B]/15 transition-colors">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Direct-to-Gmail Contact Form (Opens Gmail Compose in New Tab) -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contactForm" class="spotlight-card p-6 sm:p-8 rounded-2xl space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-xl font-bold text-[#23181A]">Send a Quick Message</h3>
+                <span class="text-xs font-medium text-[#6B1D2B] bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/20 px-2.5 py-1 rounded-full">Direct via Gmail</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Your Name</label>
+                  <input id="senderName" name="name" type="text" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#6B1D2B]/20 text-[#23181A] placeholder-[#9E8E90] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Your Email</label>
+                  <input id="senderEmail" name="email" type="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#6B1D2B]/20 text-[#23181A] placeholder-[#9E8E90] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="serviceNeeded" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Service Needed</label>
+                <select id="serviceNeeded" name="service" class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#6B1D2B]/20 text-[#23181A] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all">
+                  <option value="Construction Virtual Assistance">Construction Virtual Assistance</option>
+                  <option value="Project & Remodeling Coordination">Project &amp; Remodeling Coordination</option>
+                  <option value="Vendor Invoicing & Verification">Vendor Invoicing &amp; Verification</option>
+                  <option value="Payment Processing & AP Support">Payment Processing &amp; AP Support</option>
+                  <option value="Property & Operational Permitting">Property &amp; Operational Permitting</option>
+                  <option value="Permit Compliance & Municipal Follow-Up">Permit Compliance &amp; Municipal Follow-Up</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Message</label>
+                <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your property portfolio, project, or administrative needs..." class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#6B1D2B]/20 text-[#23181A] placeholder-[#9E8E90] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all resize-none"></textarea>
+              </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Your Email</label>
+                  <input id="senderEmail" name="email" type="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 text-[#23181A] placeholder-[#9E8E90] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="serviceNeeded" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Service Needed</label>
+                <select id="serviceNeeded" name="service" class="w-full px-4 py-3 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 text-[#23181A] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all">
+                  <option value="Construction Virtual Assistance">Construction Virtual Assistance</option>
+                  <option value="Project & Remodeling Coordination">Project &amp; Remodeling Coordination</option>
+                  <option value="Vendor Invoicing & Verification">Vendor Invoicing &amp; Verification</option>
+                  <option value="Payment Processing & AP Support">Payment Processing &amp; AP Support</option>
+                  <option value="Property & Operational Permitting">Property &amp; Operational Permitting</option>
+                  <option value="Permit Compliance & Municipal Follow-Up">Permit Compliance &amp; Municipal Follow-Up</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-xs font-semibold uppercase tracking-wider text-[#7A686A] mb-1.5">Message</label>
+                <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your property portfolio, project, or administrative needs..." class="w-full px-4 py-3 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/20 text-[#23181A] placeholder-[#9E8E90] text-sm focus:outline-none focus:border-[#6B1D2B] focus:ring-1 focus:ring-[#6B1D2B] transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Inline Confirmation Banner -->
+              <div id="gmailConfirmation" class="hidden p-4 rounded-xl bg-[#6B1D2B]/[0.08] border border-[#6B1D2B]/25 text-[#6B1D2B] text-sm flex items-start gap-3" role="status" aria-live="polite">
+                <svg class="w-5 h-5 text-[#6B1D2B] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                  <p class="font-semibold text-[#23181A]">Gmail opened in a new tab!</p>
+                  <p class="text-xs text-[#4A3B3D] mt-0.5">Your message is pre-filled and ready to send to <strong class="text-[#23181A]">projectgreen3d@gmail.com</strong>.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="submitBtn" type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#6B1D2B] to-[#8A283A] hover:from-[#521420] hover:to-[#6B1D2B] text-[#FFFCF7] font-bold text-sm shadow-lg shadow-[#6B1D2B]/20 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  <span>Send via Gmail</span>
+                </button>
+                <button id="copyMessageBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#FFFCF7] hover:bg-[#EDE4D7] border border-[#6B1D2B]/20 text-[#23181A] font-semibold text-sm transition-all">
+                  Copy Message
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+  ========================================================== -->
+  <footer class="relative z-10 bg-[#EDE4D7] border-t border-[#6B1D2B]/15 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#4A3B3D]">
+      <div>
+        &copy; <span id="currentYear"></span> <span class="font-semibold text-[#23181A]">Neville Dean Pascual</span>. All rights reserved.
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#about" class="hover:text-[#6B1D2B] transition-colors">About</a>
+        <a href="#services" class="hover:text-[#6B1D2B] transition-colors">Services</a>
+        <a href="#experience" class="hover:text-[#6B1D2B] transition-colors">Experience</a>
+        <a href="#tools" class="hover:text-[#6B1D2B] transition-colors">Tools</a>
+        <a href="#top" class="font-semibold text-[#6B1D2B] hover:underline">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <a id="backToTop" href="#top" aria-label="Back to Top" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-gradient-to-r from-[#6B1D2B] to-[#8A283A] text-[#FFFCF7] shadow-lg shadow-[#6B1D2B]/25 opacity-0 pointer-events-none translate-y-3 hover:from-[#521420] hover:to-[#6B1D2B] transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+    </svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-[#6B1D2B] text-[#FFFCF7] text-sm font-semibold shadow-2xl shadow-[#6B1D2B]/30 opacity-0 pointer-events-none transition-all duration-300">
+    Copied to clipboard!
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dynamic Copyright Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Toast & Clipboard Helpers (uses document.execCommand for broad compatibility)
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'pointer-events-none');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0', 'pointer-events-none');
+        }, 2600);
+      };
+
+      const copyText = (text) => {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      };
+
+      // Wire up all one-click Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const value = btn.getAttribute('data-copy');
+          if (value && copyText(value)) {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            showToast('Copied to clipboard!');
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          }
+        });
+      });
+
+      // 3. Mobile Hamburger Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpenIcon = document.getElementById('menuOpenIcon');
+      const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isHidden = forceClose ? true : mobileMenu.classList.toggle('hidden');
+        if (forceClose) mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        menuOpenIcon.classList.toggle('hidden', !isHidden);
+        menuCloseIcon.classList.toggle('hidden', isHidden);
+      };
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 4. Active Navbar Section Indicator
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['top', 'about', 'services', 'experience', 'tools', 'contact'];
+      const updateActiveNav = () => {
+        const scrollPos = window.scrollY + 140;
+        let current = 'top';
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) current = id;
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('data-section') === current);
+        });
+      };
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // 5. Toggle Earlier Experience (4 Roles)
+      const toggleCareerBtn = document.getElementById('toggleCareerBtn');
+      const earlierCareer = document.getElementById('earlierCareer');
+      const toggleCareerText = document.getElementById('toggleCareerText');
+      const toggleCareerIcon = document.getElementById('toggleCareerIcon');
+
+      toggleCareerBtn.addEventListener('click', () => {
+        const isHidden = earlierCareer.classList.toggle('hidden');
+        toggleCareerText.textContent = isHidden ? 'Show Earlier Experience (4 Roles)' : 'Hide Earlier Experience';
+        toggleCareerIcon.classList.toggle('rotate-180', !isHidden);
+      });
+
+      // 6. Interactive Tools & Software Filter with Official Brand Logos
+      const toolsData = [
+        {
+          category: 'Property Management',
+          items: [
+            { name: 'Buildium', logo: 'https://www.google.com/s2/favicons?domain=buildium.com&sz=128' },
+            { name: 'DoorLoop', logo: 'https://www.google.com/s2/favicons?domain=doorloop.com&sz=128' },
+            { name: 'AppFolio', logo: 'https://www.google.com/s2/favicons?domain=appfolio.com&sz=128' },
+            { name: 'Hospitable', logo: 'https://www.google.com/s2/favicons?domain=hospitable.com&sz=128' },
+            { name: 'Breezeway', logo: 'https://www.google.com/s2/favicons?domain=breezeway.io&sz=128' },
+            { name: 'Yardi', logo: 'https://www.google.com/s2/favicons?domain=yardi.com&sz=128' },
+            { name: 'Turno', logo: 'https://www.google.com/s2/favicons?domain=turno.com&sz=128' }
+          ]
+        },
+        {
+          category: 'CRM & SaaS',
+          items: [
+            { name: 'Salesforce', logo: 'https://www.google.com/s2/favicons?domain=salesforce.com&sz=128' },
+            { name: 'HubSpot', logo: 'https://www.google.com/s2/favicons?domain=hubspot.com&sz=128' },
+            { name: 'Zoho', logo: 'https://www.google.com/s2/favicons?domain=zoho.com&sz=128' },
+            { name: 'Pipedrive', logo: 'https://www.google.com/s2/favicons?domain=pipedrive.com&sz=128' },
+            { name: 'Gainsight', logo: 'https://www.google.com/s2/favicons?domain=gainsight.com&sz=128' },
+            { name: 'ChurnZero', logo: 'https://www.google.com/s2/favicons?domain=churnzero.com&sz=128' },
+            { name: 'Cobrowse', logo: 'https://www.google.com/s2/favicons?domain=cobrowse.io&sz=128' }
+          ]
+        },
+        {
+          category: 'Productivity',
+          items: [
+            { name: 'Google Workspace', logo: 'https://www.google.com/s2/favicons?domain=workspace.google.com&sz=128' },
+            { name: 'Gmail', logo: 'https://cdn.simpleicons.org/gmail' },
+            { name: 'Google Calendar', logo: 'https://cdn.simpleicons.org/googlecalendar' },
+            { name: 'Google Sheets', logo: 'https://cdn.simpleicons.org/googlesheets' },
+            { name: 'Google Docs', logo: 'https://cdn.simpleicons.org/googledocs' },
+            { name: 'Microsoft 365', logo: 'https://www.google.com/s2/favicons?domain=office.com&sz=128' },
+            { name: 'Excel', logo: 'https://www.google.com/s2/favicons?domain=excel.cloud.microsoft&sz=128' },
+            { name: 'Outlook', logo: 'https://www.google.com/s2/favicons?domain=outlook.live.com&sz=128' }
+          ]
+        },
+        {
+          category: 'Communication',
+          items: [
+            { name: 'Zoom', logo: 'https://www.google.com/s2/favicons?domain=zoom.us&sz=128' },
+            { name: 'Google Meet', logo: 'https://cdn.simpleicons.org/googlemeet' },
+            { name: 'Microsoft Teams', logo: 'https://www.google.com/s2/favicons?domain=teams.microsoft.com&sz=128' },
+            { name: 'Slack', logo: 'https://www.google.com/s2/favicons?domain=slack.com&sz=128' },
+            { name: 'Discord', logo: 'https://cdn.simpleicons.org/discord' },
+            { name: 'WhatsApp', logo: 'https://cdn.simpleicons.org/whatsapp' },
+            { name: 'RingCentral', logo: 'https://www.google.com/s2/favicons?domain=ringcentral.com&sz=128' },
+            { name: 'OpenPhone', logo: 'https://www.google.com/s2/favicons?domain=openphone.com&sz=128' },
+            { name: 'JustCall', logo: 'https://www.google.com/s2/favicons?domain=justcall.io&sz=128' },
+            { name: 'Avaya', logo: 'https://www.google.com/s2/favicons?domain=avaya.com&sz=128' },
+            { name: 'Jabber', logo: 'https://www.google.com/s2/favicons?domain=webex.com&sz=128' }
+          ]
+        },
+        {
+          category: 'Project & Cloud',
+          items: [
+            { name: 'Trello', logo: 'https://cdn.simpleicons.org/trello' },
+            { name: 'Notion', logo: 'https://cdn.simpleicons.org/notion' },
+            { name: 'Asana', logo: 'https://cdn.simpleicons.org/asana' },
+            { name: 'ClickUp', logo: 'https://cdn.simpleicons.org/clickup' },
+            { name: 'Confluence', logo: 'https://cdn.simpleicons.org/confluence' },
+            { name: 'Google Drive', logo: 'https://cdn.simpleicons.org/googledrive' },
+            { name: 'OneDrive', logo: 'https://www.google.com/s2/favicons?domain=onedrive.live.com&sz=128' },
+            { name: 'Dropbox', logo: 'https://cdn.simpleicons.org/dropbox' }
+          ]
+        },
+        {
+          category: 'Accounting & Social',
+          items: [
+            { name: 'QuickBooks', logo: 'https://cdn.simpleicons.org/quickbooks' },
+            { name: 'FreshBooks', logo: 'https://www.google.com/s2/favicons?domain=freshbooks.com&sz=128' },
+            { name: 'Meta Business Suite', logo: 'https://cdn.simpleicons.org/meta' },
+            { name: 'Hootsuite', logo: 'https://cdn.simpleicons.org/hootsuite' },
+            { name: 'Buffer', logo: 'https://cdn.simpleicons.org/buffer' }
+          ]
+        },
+        {
+          category: 'Editing & AI',
+          items: [
+            { name: 'Canva', logo: 'https://www.google.com/s2/favicons?domain=canva.com&sz=128' },
+            { name: 'Adobe Photoshop', logo: 'https://www.google.com/s2/favicons?domain=photoshop.adobe.com&sz=128' },
+            { name: 'CapCut', logo: 'https://www.google.com/s2/favicons?domain=capcut.com&sz=128' },
+            { name: 'ChatGPT', logo: 'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128' },
+            { name: 'Claude', logo: 'https://cdn.simpleicons.org/claude' },
+            { name: 'Gemini', logo: 'https://cdn.simpleicons.org/googlegemini' },
+            { name: 'Copilot', logo: 'https://www.google.com/s2/favicons?domain=copilot.microsoft.com&sz=128' },
+            { name: 'Perplexity AI', logo: 'https://cdn.simpleicons.org/perplexity' }
+          ]
+        }
+      ];
+
+      const getMonogram = (name) => {
+        const words = name.trim().split(/\s+/);
+        if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+        return name.slice(0, 2).toUpperCase();
+      };
+
+      const toolTabs = document.getElementById('toolTabs');
+      const toolGrid = document.getElementById('toolGrid');
+      const categories = ['All', ...toolsData.map(g => g.category)];
+      let activeCategory = 'All';
+
+      const renderToolTabs = () => {
+        toolTabs.innerHTML = '';
+        categories.forEach(cat => {
+          const isActive = cat === activeCategory;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.textContent = cat;
+          btn.className = isActive
+            ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#6B1D2B] to-[#8A283A] text-[#FFFCF7] shadow-md shadow-[#6B1D2B]/20 transition-all'
+            : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#FFFCF7] text-[#4A3B3D] border border-[#6B1D2B]/15 hover:border-[#6B1D2B]/50 hover:text-[#6B1D2B] transition-all';
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderToolTabs();
+            renderToolGrid();
+          });
+          toolTabs.appendChild(btn);
+        });
+      };
+
+      const renderToolGrid = () => {
+        toolGrid.innerHTML = '';
+        const list = activeCategory === 'All'
+          ? toolsData.flatMap(g => g.items)
+          : (toolsData.find(g => g.category === activeCategory)?.items || []);
+
+        list.forEach((tool, idx) => {
+          const pill = document.createElement('div');
+          pill.className = 'tool-pill px-3.5 py-2 rounded-xl bg-[#FFFCF7] border border-[#6B1D2B]/15 hover:border-[#6B1D2B]/50 hover:shadow-md hover:shadow-[#6B1D2B]/10 text-sm font-medium text-[#23181A] hover:text-[#6B1D2B] transition-all flex items-center gap-2.5 shadow-sm';
+          pill.style.animationDelay = `${Math.min(idx * 15, 250)}ms`;
+
+          // Crisp white logo container
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'w-6 h-6 rounded-md bg-white border border-[#6B1D2B]/12 flex items-center justify-center shrink-0 overflow-hidden p-0.5 shadow-xs';
+
+          const img = document.createElement('img');
+          img.src = tool.logo;
+          img.alt = `${tool.name} logo`;
+          img.loading = 'lazy';
+          img.className = 'w-4 h-4 object-contain';
+          img.onerror = () => {
+            iconWrap.className = 'w-6 h-6 rounded-md bg-[#6B1D2B] text-[#FFFCF7] flex items-center justify-center shrink-0 text-[10px] font-bold tracking-tight';
+            iconWrap.textContent = getMonogram(tool.name);
+          };
+
+          iconWrap.appendChild(img);
+
+          const label = document.createElement('span');
+          label.textContent = tool.name;
+
+          pill.appendChild(iconWrap);
+          pill.appendChild(label);
+          toolGrid.appendChild(pill);
+        });
+      };
+
+      renderToolTabs();
+      renderToolGrid();
+
+      // 7. Contact Form: Open Gmail Web Compose in New Tab + Copy Helper
+      const contactForm = document.getElementById('contactForm');
+      const gmailConfirmation = document.getElementById('gmailConfirmation');
+      const copyMessageBtn = document.getElementById('copyMessageBtn');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const service = document.getElementById('serviceNeeded').value;
+        const message = document.getElementById('senderMessage').value.trim();
+
+        if (!name || !email || !message) {
+          showToast('Please fill in your name, email, and message.');
+          return;
+        }
+
+        const subject = `Portfolio Inquiry: ${service} — ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=projectgreen3d@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+        if (gmailConfirmation) {
+          gmailConfirmation.classList.remove('hidden');
+        }
+        showToast('Gmail opened in a new tab!');
+      });
+
+      copyMessageBtn.addEventListener('click', () => {
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const service = document.getElementById('serviceNeeded').value;
+        const message = document.getElementById('senderMessage').value.trim();
+        const fullText = `To: projectgreen3d@gmail.com\nFrom: ${name || 'Prospective Client'} (${email || 'N/A'})\nService: ${service}\n\n${message || 'Hi Neville, I would like to discuss working together.'}`;
+        if (copyText(fullText)) showToast('Message copied to clipboard!');
+      });
+
+      // 8. Floating Back-to-Top Button
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 400;
+        backToTop.classList.toggle('opacity-0', !show);
+        backToTop.classList.toggle('pointer-events-none', !show);
+        backToTop.classList.toggle('translate-y-3', !show);
+        backToTop.classList.toggle('opacity-100', show);
+        backToTop.classList.toggle('translate-y-0', show);
+      }, { passive: true });
+
+      // 9. Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // 10. INTERACTIVE MOUSE CURSOR EFFECTS (Fine Pointer / Desktop Only)
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+      const ambientSpotlight = document.getElementById('ambient-spotlight');
+      const cursorToggleBtn = document.getElementById('cursorToggleBtn');
+      const cursorStatusDot = document.getElementById('cursorStatusDot');
+      const portraitTilt = document.getElementById('portraitTilt');
+
+      if (isFinePointer) {
+        let fxEnabled = true;
+        let mouseX = -200, mouseY = -200;
+        let ringX = -200, ringY = -200;
+        let hasMoved = false;
+
+        const setFxState = (enabled) => {
+          fxEnabled = enabled;
+          document.body.classList.toggle('custom-cursor-active', enabled);
+          cursorDot.style.opacity = enabled && hasMoved ? '1' : '0';
+          cursorRing.style.opacity = enabled && hasMoved ? '1' : '0';
+          ambientSpotlight.style.opacity = enabled && hasMoved ? '1' : '0';
+          if (cursorStatusDot) {
+            cursorStatusDot.classList.toggle('bg-[#6B1D2B]', enabled);
+            cursorStatusDot.classList.toggle('bg-[#B7A693]', !enabled);
+            cursorStatusDot.classList.toggle('shadow-[0_0_8px_rgba(107,29,43,0.55)]', enabled);
+          }
+        };
+
+        setFxState(true);
+
+        if (cursorToggleBtn) {
+          cursorToggleBtn.addEventListener('click', () => {
+            setFxState(!fxEnabled);
+            showToast(fxEnabled ? 'Cursor effects enabled' : 'Standard cursor restored');
+          });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!hasMoved) {
+            hasMoved = true;
+            ringX = mouseX;
+            ringY = mouseY;
+            if (fxEnabled) {
+              cursorDot.style.opacity = '1';
+              cursorRing.style.opacity = '1';
+              ambientSpotlight.style.opacity = '1';
+            }
+          }
+          if (fxEnabled) {
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+            ambientSpotlight.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+          }
+        });
+
+        const animateRing = () => {
+          if (fxEnabled && hasMoved) {
+            ringX += (mouseX - ringX) * 0.16;
+            ringY += (mouseY - ringY) * 0.16;
+            cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+          }
+          requestAnimationFrame(animateRing);
+        };
+        animateRing();
+
+        document.addEventListener('mouseover', (e) => {
+          if (!fxEnabled) return;
+          const interactive = e.target.closest('a, button, input, select, textarea, .spotlight-card, .tool-pill');
+          if (interactive) cursorRing.classList.add('is-hovering');
+        });
+        document.addEventListener('mouseout', (e) => {
+          const interactive = e.target.closest('a, button, input, select, textarea, .spotlight-card, .tool-pill');
+          if (interactive) cursorRing.classList.remove('is-hovering');
+        });
+
+        window.addEventListener('mousedown', (e) => {
+          if (!fxEnabled) return;
+          cursorRing.classList.add('is-pressed');
+          const ripple = document.createElement('div');
+          ripple.className = 'click-ripple';
+          ripple.style.left = `${e.clientX}px`;
+          ripple.style.top = `${e.clientY}px`;
+          document.body.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 580);
+        });
+        window.addEventListener('mouseup', () => {
+          cursorRing.classList.remove('is-pressed');
+        });
+
+        document.addEventListener('mouseleave', () => {
+          cursorDot.style.opacity = '0';
+          cursorRing.style.opacity = '0';
+          ambientSpotlight.style.opacity = '0';
+        });
+        document.addEventListener('mouseenter', () => {
+          if (fxEnabled && hasMoved) {
+            cursorDot.style.opacity = '1';
+            cursorRing.style.opacity = '1';
+            ambientSpotlight.style.opacity = '1';
+          }
+        });
+
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            if (!fxEnabled) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+
+        if (portraitTilt) {
+          portraitTilt.addEventListener('mousemove', (e) => {
+            if (!fxEnabled) return;
+            const rect = portraitTilt.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            portraitTilt.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+          });
+          portraitTilt.addEventListener('mouseleave', () => {
+            portraitTilt.style.transform = `perspective(900px) rotateY(0deg) rotateX(0deg)`;
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
